@@ -1,3 +1,5 @@
+from builtins import Exception, print
+
 from google import genai
 from config.settings import Settings
 
@@ -13,14 +15,13 @@ class GeminiService:
 
     def askAI(self, question):
         try:
-            response = self.client.models.generate_content_stream(
+            response = self.client.models.generate_content(
                 model=self.model,
                 contents=question
             )
 
-            for chunk in response:
-                if chunk.text:
-                    yield chunk.text
+              
+            return response.text
 
         except Exception as e:
             print(e)
